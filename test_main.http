@@ -1,0 +1,179 @@
+# 华慕 AI 设计中心 · 接口测试
+# PyCharm / JetBrains HTTP Client 可直接逐条运行
+
+### 登录页（应返回 200 HTML）
+GET http://127.0.0.1:8000/login
+Accept: text/html
+
+###
+
+### 未登录访问工作台（应返回 303，跳转 /login）
+GET http://127.0.0.1:8000/dashboard
+
+###
+
+### 一键登录开关
+GET http://127.0.0.1:8000/api/config
+Accept: application/json
+
+###
+
+### 一键登录（QUICK_LOGIN=1 时返回 200，=0 时返回 403）
+POST http://127.0.0.1:8000/api/quick-login
+Accept: application/json
+
+###
+
+### 管理员登录（返回 200，写入 HttpOnly Cookie）
+POST http://127.0.0.1:8000/api/login
+Content-Type: application/json
+Accept: application/json
+
+{
+  "username": "admin",
+  "password": "123456",
+  "remember": true
+}
+
+###
+
+### 当前用户（应返回 role=admin）
+GET http://127.0.0.1:8000/api/me
+Accept: application/json
+
+###
+
+### 作品库列表（管理员 is_admin=true）
+GET http://127.0.0.1:8000/api/gallery
+Accept: application/json
+
+###
+
+### 文生图（带参考作品）
+POST http://127.0.0.1:8000/api/generate/text-to-image
+Content-Type: application/json
+Accept: application/json
+
+{
+  "reference_id": "seed-1",
+  "space_type": "展台设计",
+  "purpose": "品牌展示",
+  "area": 120,
+  "scale": "中型",
+  "dimensions": "6m × 9m",
+  "ceiling": "3.5m",
+  "obstructions": "左侧有承重柱",
+  "style": "自然原木",
+  "requirements": "中岛陈列、洽谈区、可持续材料"
+}
+
+###
+
+### 文生图（不选参考图）
+POST http://127.0.0.1:8000/api/generate/text-to-image
+Content-Type: application/json
+Accept: application/json
+
+{
+  "reference_id": null,
+  "space_type": "室内设计",
+  "purpose": "洽谈接待",
+  "area": 45,
+  "scale": "小型",
+  "dimensions": "5m × 6m",
+  "ceiling": "3.2m",
+  "obstructions": "右侧消防通道",
+  "style": "森林绿意",
+  "requirements": "自然采光、木格栅、绿植"
+}
+
+###
+
+### 登录错误（密码错误，返回 401）
+POST http://127.0.0.1:8000/api/login
+Content-Type: application/json
+Accept: application/json
+
+{
+  "username": "admin",
+  "password": "wrong-password",
+  "remember": false
+}
+
+###
+
+### 参数校验（密码过短，返回 422）
+POST http://127.0.0.1:8000/api/login
+Content-Type: application/json
+Accept: application/json
+
+{
+  "username": "admin",
+  "password": "123"
+}
+
+###
+
+### 退出登录
+POST http://127.0.0.1:8000/api/logout
+Accept: application/json
+
+###
+
+### 退出后再次获取当前用户（应返回 401）
+GET http://127.0.0.1:8000/api/me
+Accept: application/json
+
+###
+
+### 客户登录（返回 role=client）
+POST http://127.0.0.1:8000/api/login
+Content-Type: application/json
+Accept: application/json
+
+{
+  "username": "client",
+  "password": "Huamu@2026",
+  "remember": true
+}
+
+###
+
+### 客户查看作品库（is_admin=false）
+GET http://127.0.0.1:8000/api/gallery
+Accept: application/json
+
+###
+
+### 客户尝试删除作品（应返回 403）
+DELETE http://127.0.0.1:8000/api/gallery/seed-1
+Accept: application/json
+
+###
+
+### 点赞 / 取消点赞（同一用户再次点击会取消）
+POST http://127.0.0.1:8000/api/gallery/seed-1/like
+Accept: application/json
+
+###
+
+### 查看排名、点赞数与生成次数
+GET http://127.0.0.1:8000/api/gallery
+Accept: application/json
+
+###
+
+### 生成资产（管理员，返回所有用户生成的图片/视频/PPT）
+GET http://127.0.0.1:8000/api/assets
+Accept: application/json
+
+###
+
+### 为某张生成图创建视频 + 自动 PPT 任务
+POST http://127.0.0.1:8000/api/generate/video
+Content-Type: application/json
+Accept: application/json
+
+{
+  "generation_id": "replace-with-generation-id"
+}

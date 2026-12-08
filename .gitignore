@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.py[cod]
+.session_secret
+.idea/
+.DS_Store
+
+data/generations/
+.env
+data/huamu.db
+data/huamu.db-*
+data/gallery/images/*
+!data/gallery/images/seed-*.webp

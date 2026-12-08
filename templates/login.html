@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b2516">
+  <meta name="description" content="华慕国际绿色展台登录入口。绿色未来，从这里开始。">
+  <title>登录 · 华慕国际 · 绿色未来</title>
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="preload" as="image" type="image/webp"
+        href="/static/images/booth-1672.webp"
+        imagesrcset="/static/images/booth-640.webp 640w, /static/images/booth-900.webp 900w, /static/images/booth-1240.webp 1240w, /static/images/booth-1672.webp 1672w"
+        imagesizes="100vw">
+  <link rel="stylesheet" href="/static/css/login.css">
+</head>
+<body class="login-page">
+
+  <div class="stage-bg" aria-hidden="true">
+    <picture class="stage-media">
+      <source type="image/webp"
+              srcset="/static/images/booth-640.webp 640w, /static/images/booth-900.webp 900w, /static/images/booth-1240.webp 1240w, /static/images/booth-1672.webp 1672w"
+              sizes="100vw">
+      <img src="/static/images/booth.jpg" width="1672" height="941" fetchpriority="high"
+           decoding="async" alt="">
+    </picture>
+  </div>
+
+  <div class="page">
+    <div class="design-words">
+      <p class="design-brand">华慕设计 <span>HUAMU DESIGN</span></p>
+      <p class="design-title">自然造境 · 木光共生 · 可持续设计</p>
+    </div>
+
+    <main class="login-card" aria-labelledby="login-title">
+      <a class="card-brand" href="/" aria-label="华慕国际">
+        <span class="card-brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none">
+            <circle cx="20" cy="20" r="18.1" stroke="currentColor" stroke-width="1.3" opacity=".45"/>
+            <path d="M20.4 31.4c-6.7 0-11-4.2-11-10.3C9.4 12.6 16.4 7.8 30.5 7.8c.8 9.1-3 23.6-10.1 23.6Z" fill="currentColor"/>
+            <path d="M11.8 30.6c4.8-8 11.2-12.4 19.2-14.9" stroke="var(--logo-vein)" stroke-width="1.4" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="card-brand-text">
+          <strong>华慕国际</strong>
+          <small>HUAMU INTERNATIONAL</small>
+        </span>
+      </a>
+
+      <h1 id="login-title">绿色未来<br><span>从这里开始</span></h1>
+
+      <form id="login-form" class="login-form" method="post" action="/api/login" novalidate>
+        <div class="field" id="username-field">
+          <label for="username">账号</label>
+          <div class="control">
+            <svg class="control-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="8" r="3.6"/>
+              <path d="M4.8 20.2c.7-3.5 3.6-5.6 7.2-5.6s6.5 2.1 7.2 5.6"/>
+            </svg>
+            <input id="username" name="username" type="text" inputmode="text"
+                   autocomplete="username" autocapitalize="none" spellcheck="false"
+                   placeholder="请输入账号" maxlength="64" required
+                   aria-describedby="username-error">
+          </div>
+          <p class="field-error" id="username-error" role="alert"></p>
+        </div>
+
+        <div class="field" id="password-field">
+          <label for="password">密码</label>
+          <div class="control">
+            <svg class="control-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="5" y="10.2" width="14" height="10" rx="2.4"/>
+              <path d="M8.2 10.2V7.6a3.8 3.8 0 0 1 7.6 0v2.6"/>
+              <path d="M12 14.4v2.2"/>
+            </svg>
+            <input id="password" name="password" type="password"
+                   autocomplete="current-password" placeholder="请输入密码"
+                   maxlength="128" required aria-describedby="password-error">
+            <button type="button" class="reveal" id="reveal-password"
+                    aria-label="显示密码" aria-pressed="false">
+              <svg class="icon-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2.4 12S5.9 5.6 12 5.6 21.6 12 21.6 12 18.1 18.4 12 18.4 2.4 12 2.4 12Z"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+              <svg class="icon-eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 4.5 20 20.5"/>
+                <path d="M9.9 6.1A10.9 10.9 0 0 1 12 5.9c6.1 0 9.6 6.1 9.6 6.1a17 17 0 0 1-2.9 3.6"/>
+                <path d="M14.4 17.6a10.5 10.5 0 0 1-2.4.3c-6.1 0-9.6-5.9-9.6-5.9a17.4 17.4 0 0 1 4.1-4.4"/>
+                <path d="M10 10.3a2.8 2.8 0 0 0 3.8 3.9"/>
+              </svg>
+            </button>
+          </div>
+          <p class="field-error" id="password-error" role="alert"></p>
+        </div>
+
+        <div class="form-alert" id="form-alert" role="alert" aria-live="polite" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="8.6"/>
+            <path d="M12 7.8v4.8"/><path d="M12 16.2h.01"/>
+          </svg>
+          <span id="form-alert-text"></span>
+        </div>
+
+        <button class="submit" type="submit" id="submit">
+          <span class="submit-text" id="submit-text">登录</span>
+          <span class="submit-spinner" aria-hidden="true"></span>
+          <svg class="submit-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4.5 12h14"/><path d="m13.2 6.5 5.5 5.5-5.5 5.5"/>
+          </svg>
+        </button>
+      </form>
+
+      <button class="quick-login" type="button" id="quick-login" hidden>
+        <svg class="quick-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M13 2 4.5 13.5H11l-1 8.5L19.5 10H13V2Z"/>
+        </svg>
+        <span class="quick-text" id="quick-login-text">一键登录</span>
+        <span class="quick-spinner" aria-hidden="true"></span>
+      </button>
+    </main>
+  </div>
+
+  <script src="/static/js/login.js" defer></script>
+</body>
+</html>
